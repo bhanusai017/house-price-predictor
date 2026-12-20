@@ -1,10 +1,11 @@
-"""California house price prediction (regression).
+"""California house-price prediction with regression models.
 
-Compares a Linear Regression baseline, a Random Forest and a Gradient Boosting
-model, using a scikit-learn pipeline that handles missing values, feature
-engineering and categorical encoding.
+This script compares a Linear Regression baseline with Random Forest and
+Gradient Boosting models. Its scikit-learn pipelines handle missing values,
+create a few useful features, and encode the categorical location field.
 
-Run:  python train.py
+Run with:
+    python train.py
 """
 from pathlib import Path
 
@@ -30,7 +31,7 @@ TARGET = "median_house_value"
 
 
 def add_features(df):
-    """Per-household ratios are more informative than raw district totals."""
+    """Add ratios that describe each household instead of the whole district."""
     df = df.copy()
     df["rooms_per_household"] = df["total_rooms"] / df["households"]
     df["bedrooms_per_room"] = df["total_bedrooms"] / df["total_rooms"]
@@ -87,7 +88,7 @@ def main():
 
     pd.DataFrame(rows).round(4).to_csv(RESULTS / "model_comparison.csv", index=False)
 
-    # Predicted vs actual for the best model by test R2
+    # Compare predicted and actual values for the best model.
     best_name = max(rows, key=lambda r: r["test_r2"])["model"]
     best_pipe, best_pred = preds[best_name]
     plt.figure(figsize=(6, 6))
@@ -101,7 +102,7 @@ def main():
     plt.savefig(RESULTS / "predicted_vs_actual.png", dpi=150)
     plt.close()
 
-    # Feature importance from the Random Forest
+    # Show the most important features learned by the Random Forest.
     rf_pipe = preds["Random Forest"][0]
     names = rf_pipe.named_steps["prep"].get_feature_names_out()
     names = [n.split("__")[-1] for n in names]
