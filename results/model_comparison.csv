@@ -1,0 +1,4 @@
+model,cv_r2,train_r2,test_r2,test_mae,test_rmse
+Linear Regression,0.6555,0.6582,0.6353,49645.4924,69127.0383
+Random Forest,0.8112,0.9743,0.8105,31926.2697,49833.7324
+Gradient Boosting,0.8354,0.8826,0.8367,30579.1627,46259.5288
